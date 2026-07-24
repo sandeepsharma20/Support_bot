@@ -22,3 +22,5 @@ def save_chunks(chunks):
         )
 
     vector_db.add_documents(documents)
+def similarity_search(query, k=3):
+    return vector_db.similarity_search(query, k=k)    

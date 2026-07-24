@@ -1,13 +1,10 @@
-import os
+from langchain_ollama import ChatOllama
 
-from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
-
-load_dotenv()
-
-from langchain_google_genai import ChatGoogleGenerativeAI
-
-llm = ChatGoogleGenerativeAI(
-model="gemini-2.5-flash-lite",    google_api_key=os.getenv("GOOGLE_API_KEY"),
+llm = ChatOllama(
+    model="qwen2.5:7b",      # Change to your downloaded model
     temperature=0.2,
 )
+
+def ask_llm(prompt):
+    response = llm.invoke(prompt)
+    return response.content
